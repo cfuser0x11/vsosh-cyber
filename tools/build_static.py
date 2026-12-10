@@ -124,7 +124,7 @@ def postprocess(html, page):
     html = html.replace("'/quiz?'", "'quiz.html?'")
     html = html.replace('href="${l.endpoint}"', 'href="%s#http-стенды"' % REPO_URL)
     if page == 'home':
-        html = html.replace('<body>', '<body>\n' + BANNER, 1)
+        html = html.replace('</header>', '</header>\n' + BANNER, 1)
     if page == 'quiz':
         html = html.replace('</body>', CLIENT_GRADER + '\n</body>', 1)
     return html
