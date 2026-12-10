@@ -230,10 +230,8 @@ window.MathJax = {
   .syl-chip { font-size: 11.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
   .syl-go { align-self: center; color: var(--blue-text); font-size: 20px; font-weight: 700; }
   .syl-block { margin-top: 24px; }
-  .back-btn { display: none; align-items: center; gap: 6px; margin-bottom: 16px; background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 500; cursor: pointer; }
-  .back-btn:hover { border-color: var(--blue-text); }
-  .tab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tab-actions .back-btn { margin-bottom: 0; }
+  .back-fab { display: none; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0 0 8px 0; padding: 0; background: transparent; border: 0; color: var(--muted); cursor: pointer; transition: color 0.18s ease, transform 0.12s ease; }
+  .back-fab:hover { color: var(--text); transform: translateX(-3px); }
   .out { background: #0b0d12; border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; margin: 8px 0 16px; overflow-x: auto; }
   .out code { color: #9CDCFE; font-size: 12.5px; white-space: pre; display: block; line-height: 1.5; }
   .out .cmt { color: #6A9955; }
@@ -274,10 +272,10 @@ window.MathJax = {
 </header>
 
 <main class="learn-wrap">
+  <button class="back-fab" id="backBtn" onclick="goTab('home')" aria-label="Назад" title="Назад">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
   <section class="card lesson-card">
-    <div class="tab-actions">
-      <button class="back-btn" id="backBtn" onclick="goTab('home')">&larr; Все разделы</button>
-    </div>
     <!-- TAB 0: HOME / LANDING -->
     <div id="tab-home" class="tab-pane">
       <div class="learn-hero">
