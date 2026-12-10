@@ -1483,6 +1483,8 @@ QUIZ_HTML = """<!doctype html>
   .task-status-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .badge-status { background: var(--card-2); border: 1px solid var(--border); color: var(--muted); font-size: 12.5px; padding: 5px 11px; border-radius: 7px; }
   .badge-status.saved { background: var(--green-soft); border-color: rgba(61, 214, 140, 0.45); color: var(--green); }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #6B7280; display: inline-block; transition: background-color 0.18s ease, box-shadow 0.18s ease; }
+  .status-dot.saved { background: var(--green); box-shadow: 0 0 8px rgba(61, 214, 140, 0.6); }
   .badge-pts { background: var(--blue-soft); color: var(--blue-text); font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12.5px; padding: 5px 11px; border-radius: 7px; }
   .info-wrap { position: relative; display: inline-flex; }
   .info-btn { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: color 0.18s ease, border-color 0.18s ease, transform 0.12s ease; }
@@ -1866,8 +1868,8 @@ function renderTask() {
   const q = qs[currentIndex];
   const saved = isSaved(q);
   const statusHtml = saved
-    ? '<span class="badge-status saved">&#10003; Ответ сохранён</span>'
-    : '<span class="badge-status">&#9679; Ответ не сохранён</span>';
+    ? '<span class="status-dot saved" title="Ответ сохранён" aria-label="Ответ сохранён"></span>'
+    : '<span class="status-dot" title="Ответ не сохранён" aria-label="Ответ не сохранён"></span>';
 
   let inputHtml = '';
   const curVal = answers[q.id];
