@@ -1244,7 +1244,7 @@ BASE_CSS = """
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
   }
   .btn-ghost:hover { border-color: var(--blue-text); }
-  .site-header .btn-ghost { background: transparent; border-color: transparent; }
+  .site-header .btn-ghost { background: transparent; border-color: transparent; padding: 6px 10px; font-size: 13px; }
   .site-header .btn-ghost:hover { border-color: transparent; font-weight: 700; color: #ffffff; transform: translateY(-1px); }
   .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
   code {
@@ -1270,7 +1270,7 @@ HOME_HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="/edu.png">
-<title>Тренажёр ВсОШ ИБ — Главная</title>
+<title>vsosh cyber</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1440,7 +1440,7 @@ QUIZ_HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="/edu.png">
-<title>Тренажёр ВсОШ ИБ — Тестирование</title>
+<title>vsosh cyber</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1601,6 +1601,9 @@ QUIZ_HTML = """<!doctype html>
     transition: color 0.18s ease, border-color 0.18s ease;
   }
   .btn-reset-sm:hover { color: var(--red); border-color: rgba(255, 107, 107, 0.35); }
+  .check-group { position: relative; display: inline-flex; align-items: center; }
+  .check-group .btn-reset-sm { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity 0.18s ease; }
+  .check-group:hover .btn-reset-sm, .check-group:focus-within .btn-reset-sm { opacity: 1; pointer-events: auto; }
 </style>
 </head>
 <body>
@@ -1609,12 +1612,14 @@ QUIZ_HTML = """<!doctype html>
     <a class="brand-link" href="/" aria-label="На главную"><svg class="brand-logo" viewBox="0 0 172 42" role="img" aria-label="vs{}sh cyber"><text x="0" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="#E6E8EC">vs<tspan fill="#7C5CFF">{</tspan><tspan fill="#3DD68C">}</tspan><tspan fill="#E6E8EC">sh</tspan></text><text x="1" y="37" font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="4.5" fill="#9AA1AE">CYBER</text></svg></a>
   </div>
   <div class="h-center" style="display:flex; gap:10px;">
-    <a class="btn-ghost" href="/" style="padding:7px 16px;">Меню</a>
-    <a class="btn-ghost" href="/learn" style="padding:7px 16px;">Обучение</a>
+    <a class="btn-ghost" href="/">Меню</a>
+    <a class="btn-ghost" href="/learn">Обучение</a>
   </div>
   <div class="h-right">
-    <button class="btn-reset-sm" onclick="if(confirm('Сбросить все ответы?')) resetAll()">Сбросить</button>
-    <button class="btn-finish" id="checkBtn" onclick="finishTest()">Проверить</button>
+    <div class="check-group">
+      <button class="btn-reset-sm" onclick="if(confirm('Сбросить все ответы?')) resetAll()">Сбросить</button>
+      <button class="btn-finish" id="checkBtn" onclick="finishTest()">Проверить</button>
+    </div>
   </div>
 </header>
 
@@ -1624,7 +1629,6 @@ QUIZ_HTML = """<!doctype html>
       <div class="pills" id="navPills"></div>
       <div class="legend">
         <span class="legend-item"><span class="sq-green"></span> Сохранено: <b id="savedCount" style="color:var(--text);">0</b> из <span id="totalCount">0</span></span>
-        <span class="legend-item"><span class="sq-blue"></span> Текущая</span>
       </div>
       <button class="pills-toggle" id="pillsToggle" onclick="togglePills()" aria-label="Развернуть" title="Развернуть">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -2077,7 +2081,7 @@ LEARN_HTML = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="/edu.png">
-<title>Обучение — ВсОШ ИБ</title>
+<title>vsosh cyber</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
