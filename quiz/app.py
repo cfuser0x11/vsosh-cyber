@@ -1555,7 +1555,7 @@ QUIZ_HTML = """<!doctype html>
     .match-item { font-size: 12.5px; padding: 8px 10px; }
   }
   .hint { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
-  .task-foot { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; align-items: center; gap: 12px; background: rgba(31, 35, 44, 0.55); }
+  .task-foot { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: rgba(31, 35, 44, 0.55); }
   .counter { color: var(--muted); font-size: 13.5px; font-family: 'JetBrains Mono', monospace; }
   .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 9px; font-size: 14px; }
   .feedback.ok { background: var(--green-soft); border: 1px solid var(--green); }
@@ -1627,7 +1627,7 @@ let currentTopic = urlParams.get('topic') || 'all';
 let currentSort = urlParams.get('sort') || 'year_desc';
 let answers = JSON.parse(localStorage.getItem('vsosh_answers') || '{}');
 let gradedResult = null;
-let currentIndex = 0;
+let currentIndex = parseInt(localStorage.getItem('vsosh_index') || '0', 10) || 0;
 
 function getFiltered() {
   let qs = ALL_QUESTIONS.filter(q =>
@@ -1964,6 +1964,7 @@ function resetAll() {
   gradedResult = null;
   currentIndex = 0;
   localStorage.removeItem('vsosh_answers');
+  localStorage.removeItem('vsosh_index');
   document.getElementById('summaryBox').style.display = 'none';
   const cb = document.getElementById('checkBtn');
   if (cb) { cb.textContent = 'Проверить'; cb.onclick = finishTest; }
@@ -2014,6 +2015,10 @@ function copyReport() {
 }
 
 function render() {
+  const total = getFiltered().length;
+  if (currentIndex >= total) currentIndex = total ? total - 1 : 0;
+  if (currentIndex < 0) currentIndex = 0;
+  localStorage.setItem('vsosh_index', String(currentIndex));
   renderNav();
   renderTask();
 }
