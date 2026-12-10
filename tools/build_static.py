@@ -133,7 +133,6 @@ def postprocess(html, page):
     html = html.replace('href="${l.endpoint}"', 'href="%s#http-стенды"' % REPO_URL)
     if page == 'home':
         html = html.replace('const STATIC_MODE = false;', 'const STATIC_MODE = true;')
-        html = html.replace('</header>', '</header>\n' + BANNER, 1)
     if page == 'quiz':
         html = html.replace('</body>', CLIENT_GRADER + '\n</body>', 1)
     return html
