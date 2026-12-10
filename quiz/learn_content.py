@@ -232,6 +232,9 @@ window.MathJax = {
   .syl-block { margin-top: 24px; }
   .back-btn { display: none; align-items: center; gap: 6px; margin-bottom: 16px; background: var(--card-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13.5px; font-weight: 500; cursor: pointer; }
   .back-btn:hover { border-color: var(--blue-text); }
+  .tab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-actions .back-btn { margin-bottom: 0; }
+  .tab-actions #linkBtn { display: inline-flex; }
   .out { background: #0b0d12; border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; margin: 8px 0 16px; overflow-x: auto; }
   .out code { color: #9CDCFE; font-size: 12.5px; white-space: pre; display: block; line-height: 1.5; }
   .out .cmt { color: #6A9955; }
@@ -273,7 +276,10 @@ window.MathJax = {
 
 <main class="learn-wrap">
   <section class="card lesson-card">
-    <button class="back-btn" id="backBtn" onclick="goTab('home')">&larr; Все разделы</button>
+    <div class="tab-actions">
+      <button class="back-btn" id="backBtn" onclick="goTab('home')">&larr; Все разделы</button>
+      <button class="back-btn" id="linkBtn" onclick="copyTabLink()">Скопировать ссылку</button>
+    </div>
     <!-- TAB 0: HOME / LANDING -->
     <div id="tab-home" class="tab-pane">
       <div class="learn-hero">
@@ -1171,22 +1177,45 @@ Usage: binwalk [OPTIONS] [FILE1] [FILE2] [FILE3] ...</code></div>
 </main>
 
 <script>
-function showTab(id, el) {
-  document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+function currentTabFromHash() {
+  var id = (location.hash || '').replace('#', '');
+  return document.getElementById('tab-' + id) ? id : 'home';
+}
+function showTab(id, el, push) {
+  if (!document.getElementById('tab-' + id)) id = 'home';
+  document.querySelectorAll('.tab-pane').forEach(function (p) { p.style.display = 'none'; });
   document.getElementById('tab-' + id).style.display = 'block';
-  document.querySelectorAll('.side-link').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll('.side-link').forEach(function (l) { l.classList.remove('active'); });
   if (el) el.classList.add('active');
   var bb = document.getElementById('backBtn');
   if (bb) bb.style.display = (id === 'home') ? 'none' : 'inline-flex';
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (push !== false) {
+    var target = (id === 'home') ? location.pathname : '#' + id;
+    var current = location.hash || '';
+    if (current !== (id === 'home' ? '' : '#' + id)) {
+      history.pushState({ tab: id }, '', target);
+    }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function goTab(id) {
-  var el = null;
-  document.querySelectorAll('.side-link').forEach(function (l) {
-    if ((l.getAttribute('data-tab') || '') === id) el = l;
-  });
-  showTab(id, el);
+function goTab(id) { showTab(id, null, true); }
+function copyTabLink() {
+  var url = location.origin + location.pathname + location.hash;
+  var b = document.getElementById('linkBtn');
+  var done = function () {
+    if (!b) return;
+    b.textContent = 'Скопировано';
+    setTimeout(function () { b.textContent = 'Скопировать ссылку'; }, 1200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done, done);
+  } else {
+    done();
+  }
 }
+window.addEventListener('popstate', function () { showTab(currentTabFromHash(), null, false); });
+window.addEventListener('hashchange', function () { showTab(currentTabFromHash(), null, false); });
+showTab(currentTabFromHash(), null, false);
 </script>
 </body>
 </html>
