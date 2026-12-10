@@ -1,0 +1,73 @@
+services:
+  gateway:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - olymp-quiz
+      - task8-import
+      - task9-picky
+      - task10-debug
+      - task12-web-idor-xff
+      - task13-sqli
+      - task14-ssti
+      - task15-crypto
+      - task16-forensics
+      - task17-pcap
+    restart: unless-stopped
+
+  olymp-quiz:
+    build: ./quiz
+    volumes:
+      - ./quiz/data:/app/data
+    restart: unless-stopped
+
+  task1-admin:
+    build: ./task1_admin
+    ports:
+      - "2222:22"
+    restart: unless-stopped
+
+  task8-import:
+    build: ./task8_import
+    restart: unless-stopped
+
+  task9-picky:
+    build: ./task9_picky
+    restart: unless-stopped
+
+  task10-debug:
+    build: ./task10_debug
+    restart: unless-stopped
+
+  task11-findperm:
+    build: ./task11_findperm
+    ports:
+      - "2223:22"
+    restart: unless-stopped
+
+  task12-web-idor-xff:
+    build: ./task12_web_idor_xff
+    restart: unless-stopped
+
+  task13-sqli:
+    build: ./task13_sqli
+    restart: unless-stopped
+
+  task14-ssti:
+    build: ./task14_ssti
+    restart: unless-stopped
+
+  task15-crypto:
+    build: ./task15_crypto
+    restart: unless-stopped
+
+  task16-forensics:
+    build: ./task16_forensics
+    restart: unless-stopped
+
+  task17-pcap:
+    build: ./task17_pcap
+    restart: unless-stopped

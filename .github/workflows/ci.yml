@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python syntax check
+        run: python -m py_compile quiz/app.py quiz/learn_content.py quiz/more_questions.py
+      - name: Validate docker compose config
+        run: docker compose config -q
+      - name: Build all lab images
+        run: docker compose build
+
+  smoke:
+    runs-on: ubuntu-latest
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build quiz image
+        run: docker build -t vsosh-quiz ./quiz
+      - name: Run quiz container
+        run: |
+          docker run -d --name vsosh-quiz -p 8000:8000 vsosh-quiz
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/ >/dev/null; then break; fi
+            sleep 1
+          done
+      - name: Smoke test pages
+        run: |
+          curl -fsS http://localhost:8000/       | grep -qi "doctype"
+          curl -fsS http://localhost:8000/quiz   | grep -q  "ALL_QUESTIONS"
+          curl -fsS http://localhost:8000/learn  | grep -q  "База знаний"
+      - name: Smoke test grade API
+        run: |
+          curl -fsS -X POST http://localhost:8000/api/grade \
+            -H 'Content-Type: application/json' \
+            -d '{"ids":["mx_c04"],"answers":{"mx_c04":"3233"}}' \
+            | python3 -c "import sys, json; d = json.load(sys.stdin); assert d['summary']['score'] == 1, d"
