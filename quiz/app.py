@@ -1403,6 +1403,8 @@ HOME_HTML = """<!doctype html>
 <script>
 const QUESTIONS = {{ questions | tojson }};
 const LABS = {{ labs | tojson }};
+const STATIC_MODE = false;
+const REPO_URL = 'https://github.com/cfuser0x11/vsosh-cyber';
 
 function applyFilters() {
   const year = document.getElementById('fYear').value;
@@ -1433,8 +1435,16 @@ function applyFilters() {
   else if (sort === 'year_asc') ls.sort((a, b) => a.year.localeCompare(b.year));
   else if (sort === 'topic') ls.sort((a, b) => a.topic.localeCompare(b.topic));
 
-  document.getElementById('labStats').textContent = `Показано: ${ls.length}`;
   const grid = document.getElementById('labsGrid');
+  if (STATIC_MODE) {
+    document.getElementById('labStats').textContent = 'недоступно в этом режиме';
+    grid.innerHTML = '<div class="card" style="padding:22px 24px; color:var(--muted); font-size:14px;">'
+      + 'Практические стенды недоступны в статическом режиме (GitHub Pages). '
+      + 'Запустите сайт через Docker self-host — <a href="' + REPO_URL + '#http-стенды" style="color:var(--blue-text)">инструкция в README</a>.'
+      + '</div>';
+    return;
+  }
+  document.getElementById('labStats').textContent = `Показано: ${ls.length}`;
   if (!ls.length) {
     grid.innerHTML = '<div style="color:var(--muted); font-size:14px;">Нет стендов под выбранные фильтры.</div>';
     return;
