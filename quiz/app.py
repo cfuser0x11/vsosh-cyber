@@ -1484,6 +1484,13 @@ QUIZ_HTML = """<!doctype html>
   .badge-status { background: var(--card-2); border: 1px solid var(--border); color: var(--muted); font-size: 12.5px; padding: 5px 11px; border-radius: 7px; }
   .badge-status.saved { background: var(--green-soft); border-color: rgba(61, 214, 140, 0.45); color: var(--green); }
   .badge-pts { background: var(--blue-soft); color: var(--blue-text); font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12.5px; padding: 5px 11px; border-radius: 7px; }
+  .info-wrap { position: relative; display: inline-flex; }
+  .info-btn { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: color 0.18s ease, border-color 0.18s ease, transform 0.12s ease; }
+  .info-btn:hover { color: var(--blue-text); border-color: var(--blue-text); transform: translateY(-1px); }
+  .info-pop { position: absolute; top: calc(100% + 8px); left: 0; z-index: 30; min-width: 250px; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; box-shadow: 0 10px 28px rgba(0,0,0,0.45); display: none; }
+  .info-pop.open { display: block; }
+  .info-row { font-size: 13px; color: var(--text); margin: 5px 0; line-height: 1.4; }
+  .info-k { color: var(--muted); display: inline-block; min-width: 74px; }
   .task-body { padding: 22px 24px; }
   .prompt { font-size: 15.5px; margin-bottom: 22px; }
   .divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
@@ -1840,6 +1847,16 @@ function seededShuffle(arr, seed) {
   return a;
 }
 
+function toggleInfo(ev) {
+  if (ev) ev.stopPropagation();
+  const p = document.getElementById('infoPop');
+  if (p) p.classList.toggle('open');
+}
+document.addEventListener('click', function (e) {
+  const p = document.getElementById('infoPop');
+  if (p && !(e.target.closest && e.target.closest('.info-wrap'))) p.classList.remove('open');
+});
+
 function renderTask() {
   const qs = getFiltered();
   if (!qs.length) {
@@ -1921,11 +1938,19 @@ function renderTask() {
     <div class="task-head">
       <div class="task-title-wrap">
         <h2 class="task-title">Задача №${currentIndex + 1}</h2>
-        <span class="badge-topic">${q.topic}</span>
+        <div class="info-wrap">
+          <button class="info-btn" type="button" aria-label="Информация о задании" onclick="toggleInfo(event)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r="0.7" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <div class="info-pop" id="infoPop">
+            <div class="info-row"><span class="info-k">Тема</span>${q.topic}</div>
+            <div class="info-row"><span class="info-k">Источник</span>${q.source}</div>
+            <div class="info-row"><span class="info-k">Баллы</span>${q.points} б.</div>
+          </div>
+        </div>
       </div>
       <div class="task-status-wrap">
         ${statusHtml}
-        <span class="badge-pts">${q.source} &bull; ${q.points} б.</span>
       </div>
     </div>
     <div class="task-body">
