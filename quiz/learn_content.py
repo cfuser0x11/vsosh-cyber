@@ -234,7 +234,6 @@ window.MathJax = {
   .back-btn:hover { border-color: var(--blue-text); }
   .tab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .tab-actions .back-btn { margin-bottom: 0; }
-  .tab-actions #linkBtn { display: inline-flex; }
   .out { background: #0b0d12; border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; margin: 8px 0 16px; overflow-x: auto; }
   .out code { color: #9CDCFE; font-size: 12.5px; white-space: pre; display: block; line-height: 1.5; }
   .out .cmt { color: #6A9955; }
@@ -278,7 +277,6 @@ window.MathJax = {
   <section class="card lesson-card">
     <div class="tab-actions">
       <button class="back-btn" id="backBtn" onclick="goTab('home')">&larr; Все разделы</button>
-      <button class="back-btn" id="linkBtn" onclick="copyTabLink()">Скопировать ссылку</button>
     </div>
     <!-- TAB 0: HOME / LANDING -->
     <div id="tab-home" class="tab-pane">
@@ -1199,20 +1197,6 @@ function showTab(id, el, push) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function goTab(id) { showTab(id, null, true); }
-function copyTabLink() {
-  var url = location.origin + location.pathname + location.hash;
-  var b = document.getElementById('linkBtn');
-  var done = function () {
-    if (!b) return;
-    b.textContent = 'Скопировано';
-    setTimeout(function () { b.textContent = 'Скопировать ссылку'; }, 1200);
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(done, done);
-  } else {
-    done();
-  }
-}
 window.addEventListener('popstate', function () { showTab(currentTabFromHash(), null, false); });
 window.addEventListener('hashchange', function () { showTab(currentTabFromHash(), null, false); });
 showTab(currentTabFromHash(), null, false);
