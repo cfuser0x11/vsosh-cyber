@@ -9,3 +9,6 @@ venv/
 # рантайм-данные тренажёра
 quiz/data/*
 !quiz/data/.gitkeep
+
+# статическая сборка для GitHub Pages
+_site/
