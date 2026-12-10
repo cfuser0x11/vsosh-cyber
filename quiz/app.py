@@ -1190,7 +1190,8 @@ BASE_CSS = """
   }
   .brand { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; }
   .brand-logo { height: 38px; width: auto; display: block; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
-  .brand-link { display: inline-flex; align-items: center; }
+  .brand-link { display: inline-flex; align-items: center; transition: opacity 0.18s ease; }
+  .brand-link:hover { opacity: 0.85; }
   select {
     background: var(--card-2);
     color: var(--text);
@@ -1213,6 +1214,7 @@ BASE_CSS = """
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: background-color 0.18s ease, transform 0.12s ease;
   }
   .btn-primary:hover { background: var(--blue-hover); }
   .btn-finish {
@@ -1224,6 +1226,7 @@ BASE_CSS = """
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
+    transition: filter 0.18s ease, transform 0.12s ease;
   }
   .btn-finish:hover { filter: brightness(1.08); }
   .btn-ghost {
@@ -1238,10 +1241,11 @@ BASE_CSS = """
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
   }
   .btn-ghost:hover { border-color: var(--blue-text); }
   .site-header .btn-ghost { background: transparent; border-color: transparent; }
-  .site-header .btn-ghost:hover { border-color: transparent; font-weight: 700; }
+  .site-header .btn-ghost:hover { border-color: transparent; font-weight: 700; color: #ffffff; transform: translateY(-1px); }
   .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
   code {
     background: var(--bg);
@@ -1585,6 +1589,7 @@ QUIZ_HTML = """<!doctype html>
     font-size: 12.5px;
     font-weight: 500;
     cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease;
   }
   .btn-reset-sm:hover { color: var(--red); border-color: rgba(255, 107, 107, 0.35); }
 </style>
