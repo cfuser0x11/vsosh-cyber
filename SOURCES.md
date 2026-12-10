@@ -41,6 +41,23 @@ web, reverse, forensics, szi):
 - Использованные PDF: `tasks-tech-10-11-teor-secr-mun-msk-24-25.pdf`,
   `ans-tech-10-11-teor-secr-mun-msk-24-25.pdf`
 
+## Региональный этап 2025/26 — 10 класс (практика)
+
+- https://pro-schools.ru/olimpiady/informacionnaya-bezopasnost/regionalnyj-etap-2025-2026/10-klass/
+- PDF: `tasks-secr-10-prak-reg-25-26.pdf` (категории reverse/pwn, web, forensics,
+  privesc/misc, crypto, СЗИ, network)
+- На его основе добавлены вопросы по NAT/маршрутам, openssl, path traversal/IDOR/SQLi/JWT,
+  forensics (Java-моды, образы, CSV-логи, Volatility) и reverse/pwn.
+
+## Школьный этап 2025/26 — 10–11 классы
+
+- https://pro-schools.ru/olimpiady/informacionnaya-bezopasnost/shkolnyj-etap-2025-2026/10-11-klass/
+- PDF: `tasks-secr-10-11-sch-msk-25-26.pdf` (+ решения `ans-...`)
+
+## Региональный этап 2024/25 — 10 класс
+
+- https://pro-schools.ru/olimpiady/informacionnaya-bezopasnost/regionalnyj-etap-2024-2025/10-klass/
+
 ## Локальный архив (вне репозитория)
 
 В рабочей копии PDF лежат в `olymp_archive_11/<год>/`. Они не коммитятся и не

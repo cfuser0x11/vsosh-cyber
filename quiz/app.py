@@ -1,11 +1,13 @@
 import json
 import os
+import random
 import re
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string, send_from_directory
 from learn_content import build_learn_html
 from more_questions import EXTRA_QUESTIONS
 from more_questions_2 import EXTRA_QUESTIONS_2
+from more_questions_3 import EXTRA_QUESTIONS_3
 
 app = Flask(__name__)
 DATA_FILE = "/app/data/last_attempt.json"
@@ -1162,6 +1164,11 @@ QUESTIONS = [
 
 QUESTIONS += EXTRA_QUESTIONS
 QUESTIONS += EXTRA_QUESTIONS_2
+QUESTIONS += EXTRA_QUESTIONS_3
+
+# Перемешиваем банк, чтобы типы заданий не шли длинными блоками.
+# Фиксированный сид делает порядок стабильным (сохранённый индекс не «съезжает»).
+random.Random(20252026).shuffle(QUESTIONS)
 
 YEARS = ["2026–27", "2025–26", "2024–25", "2023–24", "2022–23"]
 TOPICS = list(dict.fromkeys([q["topic"] for q in QUESTIONS] + [l["topic"] for l in LABS]))
@@ -1354,6 +1361,7 @@ HOME_HTML = """<!doctype html>
     <div class="f-group">
       <label>Сортировка</label>
       <select id="fSort" onchange="applyFilters()">
+        <option value="random">Случайно</option>
         <option value="year_desc">Сначала новые</option>
         <option value="year_asc">Сначала старые</option>
         <option value="topic">По теме</option>
@@ -1665,7 +1673,9 @@ const ALL_QUESTIONS = {{ questions | tojson }};
 const urlParams = new URLSearchParams(window.location.search);
 let currentYear = urlParams.get('year') || 'all';
 let currentTopic = urlParams.get('topic') || 'all';
-let currentSort = urlParams.get('sort') || 'year_desc';
+let currentSort = urlParams.get('sort') || 'random';
+let quizSeed = localStorage.getItem('vsosh_seed');
+if (!quizSeed) { quizSeed = String(Math.random()).slice(2, 10); localStorage.setItem('vsosh_seed', quizSeed); }
 let answers = JSON.parse(localStorage.getItem('vsosh_answers') || '{}');
 let gradedResult = null;
 let currentIndex = parseInt(localStorage.getItem('vsosh_index') || '0', 10) || 0;
@@ -1675,7 +1685,8 @@ function getFiltered() {
     (currentYear === 'all' || q.year === currentYear) &&
     (currentTopic === 'all' || q.topic === currentTopic)
   );
-  if (currentSort === 'year_desc') qs.sort((a, b) => b.year.localeCompare(a.year));
+  if (currentSort === 'random') qs = seededShuffle(qs, quizSeed + '|' + currentYear + '|' + currentTopic);
+  else if (currentSort === 'year_desc') qs.sort((a, b) => b.year.localeCompare(a.year));
   else if (currentSort === 'year_asc') qs.sort((a, b) => a.year.localeCompare(b.year));
   else if (currentSort === 'topic') qs.sort((a, b) => a.topic.localeCompare(b.topic));
   else if (currentSort === 'points_desc') qs.sort((a, b) => b.points - a.points);
