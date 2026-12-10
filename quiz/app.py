@@ -1189,7 +1189,8 @@ BASE_CSS = """
     gap: 12px;
   }
   .brand { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 17px; }
-  .brand-logo { height: 38px; width: auto; display: block; }
+  .brand-logo { height: 38px; width: auto; display: block; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+  .brand-link { display: inline-flex; align-items: center; }
   select {
     background: var(--card-2);
     color: var(--text);
@@ -1292,7 +1293,7 @@ HOME_HTML = """<!doctype html>
 <body>
 <header class="site-header">
   <div style="display:flex; align-items:center; gap:12px;">
-    <svg class="brand-logo" viewBox="0 0 172 42" role="img" aria-label="vs{}sh cyber"><text x="0" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="#E6E8EC">vs<tspan fill="#7C5CFF">{</tspan><tspan fill="#3DD68C">}</tspan><tspan fill="#E6E8EC">sh</tspan></text><text x="1" y="37" font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="4.5" fill="#9AA1AE">CYBER</text></svg>
+    <a class="brand-link" href="/" aria-label="На главную"><svg class="brand-logo" viewBox="0 0 172 42" role="img" aria-label="vs{}sh cyber"><text x="0" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="#E6E8EC">vs<tspan fill="#7C5CFF">{</tspan><tspan fill="#3DD68C">}</tspan><tspan fill="#E6E8EC">sh</tspan></text><text x="1" y="37" font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="4.5" fill="#9AA1AE">CYBER</text></svg></a>
   </div>
   <div style="display:flex; gap:10px;">
     <a class="btn-ghost" href="/learn">Обучение</a>
@@ -1589,7 +1590,7 @@ QUIZ_HTML = """<!doctype html>
 <body>
 <header class="site-header quiz-header">
   <div class="h-left">
-    <svg class="brand-logo" viewBox="0 0 172 42" role="img" aria-label="vs{}sh cyber"><text x="0" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="#E6E8EC">vs<tspan fill="#7C5CFF">{</tspan><tspan fill="#3DD68C">}</tspan><tspan fill="#E6E8EC">sh</tspan></text><text x="1" y="37" font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="4.5" fill="#9AA1AE">CYBER</text></svg>
+    <a class="brand-link" href="/" aria-label="На главную"><svg class="brand-logo" viewBox="0 0 172 42" role="img" aria-label="vs{}sh cyber"><text x="0" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="#E6E8EC">vs<tspan fill="#7C5CFF">{</tspan><tspan fill="#3DD68C">}</tspan><tspan fill="#E6E8EC">sh</tspan></text><text x="1" y="37" font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="4.5" fill="#9AA1AE">CYBER</text></svg></a>
   </div>
   <div class="h-center" style="display:flex; gap:10px;">
     <a class="btn-ghost" href="/" style="padding:7px 16px;">Меню</a>
@@ -2084,7 +2085,7 @@ LEARN_HTML = """<!doctype html>
 <body>
 <header class="site-header">
   <div style="display:flex; align-items:center; gap:12px;">
-    <svg class="brand-logo" viewBox="0 0 172 42" role="img" aria-label="vs{}sh cyber"><text x="0" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="#E6E8EC">vs<tspan fill="#7C5CFF">{</tspan><tspan fill="#3DD68C">}</tspan><tspan fill="#E6E8EC">sh</tspan></text><text x="1" y="37" font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="4.5" fill="#9AA1AE">CYBER</text></svg>
+    <a class="brand-link" href="/" aria-label="На главную"><svg class="brand-logo" viewBox="0 0 172 42" role="img" aria-label="vs{}sh cyber"><text x="0" y="24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="#E6E8EC">vs<tspan fill="#7C5CFF">{</tspan><tspan fill="#3DD68C">}</tspan><tspan fill="#E6E8EC">sh</tspan></text><text x="1" y="37" font-family="'JetBrains Mono', monospace" font-size="7.5" letter-spacing="4.5" fill="#9AA1AE">CYBER</text></svg></a>
   </div>
   <div style="display:flex; gap:10px;">
     <a class="btn-ghost" href="/">Меню</a>
