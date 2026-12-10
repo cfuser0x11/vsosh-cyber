@@ -1601,9 +1601,9 @@ QUIZ_HTML = """<!doctype html>
     transition: color 0.18s ease, border-color 0.18s ease;
   }
   .btn-reset-sm:hover { color: var(--red); border-color: rgba(255, 107, 107, 0.35); }
-  .check-group { position: relative; display: inline-flex; align-items: center; }
-  .check-group .btn-reset-sm { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity 0.18s ease; }
-  .check-group:hover .btn-reset-sm, .check-group:focus-within .btn-reset-sm { opacity: 1; pointer-events: auto; }
+  .check-group { position: relative; display: inline-flex; align-items: center; padding-left: 108px; }
+  .check-group .btn-reset-sm { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity 0.18s ease; }
+  .check-group:hover .btn-reset-sm, .check-group:focus-within .btn-reset-sm, .check-group .btn-reset-sm:hover { opacity: 1; pointer-events: auto; }
 </style>
 </head>
 <body>
