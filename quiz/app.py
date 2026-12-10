@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string, send_from_directory
 from learn_content import build_learn_html
@@ -256,7 +257,7 @@ QUESTIONS = [
             {"id": "6", "label": "12:34:56:78:90:ab"},
         ],
         "answer": ["1", "3", "4", "5"],
-        "explanation": "inet_aton() принимает hex-октеты (0x7f.0.0.0x001) и 32-битное целое (2130706433 = 127.0.0.1). 256 > 255, а 12:34:56:78:90:ab — MAC-адрес."
+        "explanation": "inet_aton() принимает hex-октеты (0x7f.0.0.0x001) и 32-битное целое (2130706433 = 127.0.0.1). 256 > 255, а 12:34:56:78:90:ab — MAC-адрес. Корректны: 10.20.30.40, 0x7f.0.0.0x001, 2130706433, ::1."
     },
     {
         "id": "q26_3",
@@ -2016,6 +2017,9 @@ def normalize_text(val: str, case_sensitive: bool = False) -> str:
     s = val.strip().replace(" ", "")
     return s if case_sensitive else s.upper()
 
+def strip_tags(value) -> str:
+    return re.sub(r"<[^>]+>", "", str(value or "")).strip()
+
 LEARN_HTML = """<!doctype html>
 <html lang="ru">
 <head>
@@ -2409,12 +2413,13 @@ def grade():
         by_topic[t]["total"] += 1
 
         raw = answers.get(q["id"])
+        opt_labels = {o["id"]: strip_tags(o.get("label", o["id"])) for o in q.get("options", [])}
         if q["type"] == "checkbox":
             ans = sorted(raw if isinstance(raw, list) else [])
             expected = sorted(q["answer"])
             ok = ans == expected
-            expected_str = "".join(expected)
-            ans_str = "".join(ans) if ans else "пусто"
+            expected_str = ", ".join(opt_labels.get(x, x) for x in expected)
+            ans_str = ", ".join(opt_labels.get(x, x) for x in ans) if ans else "пусто"
         elif q["type"] == "text":
             ans = raw if isinstance(raw, str) else ""
             cs = q.get("case_sensitive", False)
@@ -2425,13 +2430,15 @@ def grade():
             ans = raw if isinstance(raw, dict) else {}
             expected = q["answer"]
             ok = all(ans.get(k) == v for k, v in expected.items()) and len(ans) == len(expected)
-            expected_str = ", ".join(f"{k}→{v}" for k, v in expected.items())
-            ans_str = ", ".join(f"{k}→{ans.get(k, '?')}" for k in expected.keys()) if ans else "пусто"
+            lmap = {x["id"]: strip_tags(x.get("label", x["id"])) for x in q.get("left", [])}
+            rmap = {x["id"]: strip_tags(x.get("label", x["id"])) for x in q.get("right", [])}
+            expected_str = ", ".join(f"{lmap.get(k, k)} → {rmap.get(v, v)}" for k, v in expected.items())
+            ans_str = ", ".join(f"{lmap.get(k, k)} → {rmap.get(ans.get(k), ans.get(k, '?'))}" for k in expected) if ans else "пусто"
         else:
             ans = raw if isinstance(raw, str) else ""
             ok = ans == q["answer"]
-            expected_str = q["answer"]
-            ans_str = ans or "пусто"
+            expected_str = opt_labels.get(q["answer"], q["answer"])
+            ans_str = opt_labels.get(ans, ans) if ans else "пусто"
 
         if ok:
             score += 1

@@ -32,11 +32,16 @@ function gradeLocally(qs) {
     if (!by_topic[t]) by_topic[t] = { ok: 0, total: 0 };
     by_topic[t].total += 1;
     var raw = answers[q.id], ok = false, expected = '', ansStr = '';
+    var labels = {}, lmap = {}, rmap = {};
+    (q.options || []).forEach(function (o) { labels[o.id] = String(o.label).replace(/<[^>]+>/g, '').trim(); });
+    (q.left || []).forEach(function (x) { lmap[x.id] = String(x.label).replace(/<[^>]+>/g, '').trim(); });
+    (q.right || []).forEach(function (x) { rmap[x.id] = String(x.label).replace(/<[^>]+>/g, '').trim(); });
     if (q.type === 'checkbox') {
       var ans = Array.isArray(raw) ? raw.slice().sort() : [];
       var exp = (q.answer || []).slice().sort();
       ok = ans.length === exp.length && ans.every(function (v, i) { return v === exp[i]; });
-      expected = exp.join(''); ansStr = ans.join('') || 'пусто';
+      expected = exp.map(function (x) { return labels[x] || x; }).join(', ');
+      ansStr = ans.map(function (x) { return labels[x] || x; }).join(', ') || 'пусто';
     } else if (q.type === 'text') {
       var cs = q.case_sensitive || false;
       ok = normalizeText(typeof raw === 'string' ? raw : '', cs) === normalizeText(q.answer, cs);
@@ -45,11 +50,12 @@ function gradeLocally(qs) {
       var a = (raw && typeof raw === 'object') ? raw : {};
       var keys = Object.keys(q.answer);
       ok = keys.length === Object.keys(a).length && keys.every(function (k) { return a[k] === q.answer[k]; });
-      expected = keys.map(function (k) { return k + '->' + q.answer[k]; }).join(', ');
-      ansStr = keys.map(function (k) { return k + '->' + (a[k] || '?'); }).join(', ');
+      expected = keys.map(function (k) { return (lmap[k] || k) + ' → ' + (rmap[q.answer[k]] || q.answer[k]); }).join(', ');
+      ansStr = keys.map(function (k) { return (lmap[k] || k) + ' → ' + (a[k] ? (rmap[a[k]] || a[k]) : '?'); }).join(', ');
     } else {
       ok = raw === q.answer;
-      expected = q.answer; ansStr = raw || 'пусто';
+      expected = labels[q.answer] || q.answer;
+      ansStr = raw ? (labels[raw] || raw) : 'пусто';
     }
     if (ok) { score++; points_earned += pts; by_topic[t].ok++; }
     else wrong.push({ year: q.year, topic: t, source: q.source, user: ansStr, expected: expected });
