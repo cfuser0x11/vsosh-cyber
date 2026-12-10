@@ -1240,6 +1240,8 @@ BASE_CSS = """
     gap: 6px;
   }
   .btn-ghost:hover { border-color: var(--blue-text); }
+  .site-header .btn-ghost { background: transparent; border-color: transparent; }
+  .site-header .btn-ghost:hover { border-color: transparent; font-weight: 700; }
   .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
   code {
     background: var(--bg);
