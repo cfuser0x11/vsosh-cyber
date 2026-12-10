@@ -178,7 +178,7 @@ window.MathJax = {
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
 """ + base_css + r"""
-  .learn-wrap { width: 100%; max-width: 1400px; margin: 28px auto 64px; padding: 0 16px; display: block; }
+  .learn-wrap { width: 100%; max-width: 1400px; margin: 28px auto 64px; padding: 0 16px; display: block; position: relative; }
   .side-nav { padding: 14px; position: sticky; top: 20px; display: flex; flex-direction: column; gap: 6px; }
   .side-link { padding: 10px 12px; border-radius: 8px; font-size: 13.8px; color: var(--muted); cursor: pointer; border: 1px solid transparent; transition: 0.15s; }
   .side-link:hover { color: var(--text); background: var(--card-2); }
@@ -230,8 +230,9 @@ window.MathJax = {
   .syl-chip { font-size: 11.5px; color: var(--muted); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
   .syl-go { align-self: center; color: var(--blue-text); font-size: 20px; font-weight: 700; }
   .syl-block { margin-top: 24px; }
-  .back-fab { display: none; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0 0 8px 0; padding: 0; background: transparent; border: 0; color: var(--muted); cursor: pointer; transition: color 0.18s ease, transform 0.12s ease; }
+  .back-fab { display: none; position: absolute; top: 16px; left: -46px; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0; padding: 0; background: transparent; border: 0; color: var(--muted); cursor: pointer; transition: color 0.18s ease, transform 0.12s ease; }
   .back-fab:hover { color: var(--text); transform: translateX(-3px); }
+  @media (max-width: 1500px) { .back-fab { position: static; margin: 0 0 8px 0; } }
   .out { background: #0b0d12; border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; margin: 8px 0 16px; overflow-x: auto; }
   .out code { color: #9CDCFE; font-size: 12.5px; white-space: pre; display: block; line-height: 1.5; }
   .out .cmt { color: #6A9955; }
