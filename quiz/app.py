@@ -1289,6 +1289,13 @@ BASE_CSS = """
     border-radius: 14px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   }
+  @media (max-width: 700px) {
+    .site-header { padding: 10px 14px; gap: 8px; }
+    .brand-logo { height: 30px; }
+    .site-header .btn-ghost { padding: 6px 8px; font-size: 12.5px; }
+    body { font-size: 14.5px; }
+    .card { border-radius: 12px; }
+  }
 """
 
 HOME_HTML = """<!doctype html>
@@ -1321,6 +1328,14 @@ HOME_HTML = """<!doctype html>
   .lab-card h3 { margin: 0; font-size: 16.5px; }
   .lab-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
   .lab-topic { font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 560px) {
+    .main-wrap { padding: 0 12px; margin-top: 18px; }
+    .filter-bar { padding: 14px 16px; gap: 10px; }
+    .f-group { min-width: 130px; }
+    .hero-quiz { padding: 16px 18px; }
+    .grid { grid-template-columns: 1fr; }
+    .sec-title { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -1632,6 +1647,27 @@ QUIZ_HTML = """<!doctype html>
   .check-group { position: relative; display: inline-flex; align-items: center; padding-left: 108px; }
   .check-group .btn-reset-sm { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity 0.18s ease; }
   .check-group:hover .btn-reset-sm, .check-group:focus-within .btn-reset-sm, .check-group .btn-reset-sm:hover { opacity: 1; pointer-events: auto; }
+  @media (max-width: 700px) {
+    .main-center { padding: 16px 10px 40px; }
+    .wrap { max-width: 100%; }
+    .quiz-header { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quiz-header .h-center { order: 3; width: 100%; justify-content: center; }
+    .nav-bar { gap: 10px; }
+    .pills-toggle { width: 32px; height: 32px; }
+    .task-head { padding: 14px 16px; }
+    .task-body { padding: 16px; }
+    .task-title { font-size: 18px; }
+    .task-foot { padding: 12px 16px; }
+    .check-group { padding-left: 0; gap: 8px; }
+    .check-group .btn-reset-sm { position: static; transform: none; opacity: 1; pointer-events: auto; }
+    .info-pop { max-width: calc(100vw - 32px); }
+    .summary-card { padding: 16px; }
+  }
+  @media (max-width: 480px) {
+    .task-status-wrap { width: 100%; justify-content: flex-end; }
+    .match-board { grid-template-columns: 1fr 32px 1fr; }
+    .match-item { font-size: 12px; padding: 8px; }
+  }
 </style>
 </head>
 <body>

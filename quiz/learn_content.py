@@ -249,6 +249,16 @@ window.MathJax = {
   .qa-count { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 8px; }
   .qa-intro { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
   @media (max-width: 860px) { .learn-wrap { padding: 0 12px; } }
+  @media (max-width: 720px) {
+    .lesson-card { padding: 18px 16px; }
+    .learn-hero { padding: 22px 18px; }
+    .learn-hero h2 { font-size: 22px; }
+    .syl-item { gap: 12px; padding: 13px 14px; }
+    .syl-num { min-width: 36px; height: 36px; font-size: 16px; }
+    .lesson-card table { display: block; overflow-x: auto; }
+    .lesson-card th, .lesson-card td { white-space: nowrap; }
+    .info-pop { max-width: calc(100vw - 32px); }
+  }
 </style>
 </head>
 <body>
