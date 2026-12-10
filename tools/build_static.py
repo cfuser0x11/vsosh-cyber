@@ -105,6 +105,8 @@ function finishTest() {
     '<button class="btn-primary" type="button" onclick="copyReport()">Скопировать отчёт об ошибках</button>' +
     '<span id="copiedMsg" style="color:var(--green); margin-left:10px; font-size:13.5px;"></span>';
   render();
+  var btn = document.getElementById('checkBtn');
+  if (btn) { btn.textContent = 'Скрыть'; btn.onclick = hideResults; }
 }
 </script>
 """

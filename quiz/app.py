@@ -1555,7 +1555,7 @@ QUIZ_HTML = """<!doctype html>
     .match-item { font-size: 12.5px; padding: 8px 10px; }
   }
   .hint { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
-  .task-foot { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: rgba(31, 35, 44, 0.55); }
+  .task-foot { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; align-items: center; gap: 12px; background: rgba(31, 35, 44, 0.55); }
   .counter { color: var(--muted); font-size: 13.5px; font-family: 'JetBrains Mono', monospace; }
   .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 9px; font-size: 14px; }
   .feedback.ok { background: var(--green-soft); border: 1px solid var(--green); }
@@ -1597,7 +1597,7 @@ QUIZ_HTML = """<!doctype html>
   </div>
   <div class="h-right">
     <button class="btn-reset-sm" onclick="if(confirm('Сбросить все ответы?')) resetAll()">Сбросить</button>
-    <button class="btn-finish" onclick="finishTest()">Проверить</button>
+    <button class="btn-finish" id="checkBtn" onclick="finishTest()">Проверить</button>
   </div>
 </header>
 
@@ -1852,7 +1852,6 @@ function renderTask() {
     inputHtml = `
       <div class="input-row">
         <input type="text" id="ansInput" value="${valEsc}" placeholder="${q.placeholder || 'Введите ответ...'}" onkeydown="if(event.key==='Enter'){event.preventDefault(); saveCurrent();}">
-        <button class="btn-primary" type="button" onclick="saveCurrent()">Сохранить</button>
       </div>
     `;
   } else if (q.type === 'radio') {
@@ -1861,7 +1860,7 @@ function renderTask() {
         <input type="radio" name="opt" value="${o.id}" ${curVal === o.id ? 'checked' : ''} onchange="syncCheckedStyles()">
         <span>${o.label}</span>
       </label>
-    `).join('') + '</div><button class="btn-primary" type="button" onclick="saveCurrent()">Сохранить</button>';
+    `).join('') + '</div>';
   } else if (q.type === 'checkbox') {
     const arr = Array.isArray(curVal) ? curVal : [];
     inputHtml = '<div class="opts-list">' + seededShuffle(q.options, q.id + '::c').map(o => `
@@ -1869,7 +1868,7 @@ function renderTask() {
         <input type="checkbox" name="opt" value="${o.id}" ${arr.includes(o.id) ? 'checked' : ''} onchange="syncCheckedStyles()">
         <span>${o.label}</span>
       </label>
-    `).join('') + '</div><button class="btn-primary" type="button" onclick="saveCurrent()">Сохранить</button>';
+    `).join('') + '</div>';
   } else if (q.type === 'match') {
     matchDraft = (curVal && typeof curVal === 'object') ? {...curVal} : {};
     activeLeftId = null;
@@ -1893,7 +1892,6 @@ function renderTask() {
         <div class="match-col right">${rightHtml}</div>
       </div>
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <button class="btn-primary" type="button" onclick="saveCurrent()">Сохранить</button>
         <button class="btn-ghost" type="button" onclick="clearWires()">Сброс</button>
       </div>
     `;
@@ -1931,9 +1929,8 @@ function renderTask() {
       ${feedbackHtml}
     </div>
     <div class="task-foot">
-      <button class="btn-ghost" ${currentIndex === 0 ? 'disabled' : ''} onclick="prevTask()">&lsaquo; Предыдущая задача</button>
       <span class="counter">${currentIndex + 1} / ${qs.length}</span>
-      <button class="btn-ghost" ${currentIndex === qs.length - 1 ? 'disabled' : ''} onclick="nextTask()">Следующая задача &rsaquo;</button>
+      <button class="btn-primary" type="button" onclick="saveCurrent()">Сохранить</button>
     </div>
   `;
   if (q.type === 'match') {
@@ -1955,6 +1952,7 @@ function saveCurrent() {
     answers[q.id] = {...matchDraft};
   }
   localStorage.setItem('vsosh_answers', JSON.stringify(answers));
+  if (currentIndex < qs.length - 1) currentIndex++;
   render();
 }
 
@@ -1967,6 +1965,8 @@ function resetAll() {
   currentIndex = 0;
   localStorage.removeItem('vsosh_answers');
   document.getElementById('summaryBox').style.display = 'none';
+  const cb = document.getElementById('checkBtn');
+  if (cb) { cb.textContent = 'Проверить'; cb.onclick = finishTest; }
   render();
 }
 
@@ -1993,6 +1993,17 @@ async function finishTest() {
     <button class="btn-primary" type="button" onclick="copyReport()">Скопировать отчёт об ошибках</button>
     <span id="copiedMsg" style="color:var(--green); margin-left:10px; font-size:13.5px;"></span>
   `;
+  render();
+  const btn = document.getElementById('checkBtn');
+  if (btn) { btn.textContent = 'Скрыть'; btn.onclick = hideResults; }
+}
+
+function hideResults() {
+  gradedResult = null;
+  const box = document.getElementById('summaryBox');
+  if (box) box.style.display = 'none';
+  const btn = document.getElementById('checkBtn');
+  if (btn) { btn.textContent = 'Проверить'; btn.onclick = finishTest; }
   render();
 }
 
