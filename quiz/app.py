@@ -1390,7 +1390,7 @@ HOME_HTML = """<!doctype html>
       <h2>Теоретический тренажёр</h2>
       <p id="quizStats">Найдено вопросов: {{ q_count }}</p>
     </div>
-    <button class="btn-primary" onclick="launchQuiz()">Начать тест &rsaquo;</button>
+    <button class="btn-primary" onclick="launchQuiz()">Начать тест</button>
   </div>
 
   <h3 class="sec-title">
