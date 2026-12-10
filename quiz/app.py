@@ -1437,8 +1437,8 @@ function applyFilters() {
 
   const grid = document.getElementById('labsGrid');
   if (STATIC_MODE) {
-    document.getElementById('labStats').textContent = 'недоступно в этом режиме';
-    grid.innerHTML = '<div class="card" style="padding:22px 24px; color:var(--muted); font-size:14px;">'
+    document.getElementById('labStats').textContent = 'unavail';
+    grid.innerHTML = '<div style="grid-column:1/-1; color:var(--muted); font-size:14px;">'
       + 'Практические стенды недоступны в статическом режиме (GitHub Pages). '
       + 'Запустите сайт через Docker self-host — <a href="' + REPO_URL + '#http-стенды" style="color:var(--blue-text)">инструкция в README</a>.'
       + '</div>';
