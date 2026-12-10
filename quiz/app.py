@@ -5,6 +5,7 @@ from datetime import datetime
 from flask import Flask, request, jsonify, render_template_string, send_from_directory
 from learn_content import build_learn_html
 from more_questions import EXTRA_QUESTIONS
+from more_questions_2 import EXTRA_QUESTIONS_2
 
 app = Flask(__name__)
 DATA_FILE = "/app/data/last_attempt.json"
@@ -108,6 +109,24 @@ LABS = [
         "kind": "http",
         "endpoint": "/lab/pcap-lab/",
         "desc": "Скачайте реальный дамп traffic.pcap и найдите в Wireshark MAC шлюза, DNS-ответ, пакет TCP handshake, пароль FTP и флаг HTTP.",
+    },
+    {
+        "id": "lab18",
+        "title": "№18. Архив файлов (Path Traversal)",
+        "year": "2026–27",
+        "topic": "Веб-безопасность",
+        "kind": "http",
+        "endpoint": "/lab/lfi/",
+        "desc": "Сервис отдаёт файлы из каталога по параметру file. Обойдите ограничение каталога через ../ и прочитайте /flag.txt.",
+    },
+    {
+        "id": "lab19",
+        "title": "№19. Диагностика хоста (Command Injection)",
+        "year": "2026–27",
+        "topic": "Веб-безопасность",
+        "kind": "http",
+        "endpoint": "/lab/cmdi/",
+        "desc": "Сервис проверяет хост через shell. Внедрите дополнительную команду (;, |, &&) и прочитайте /flag.txt.",
     },
 ]
 
@@ -1142,6 +1161,7 @@ QUESTIONS = [
 ]
 
 QUESTIONS += EXTRA_QUESTIONS
+QUESTIONS += EXTRA_QUESTIONS_2
 
 YEARS = ["2026–27", "2025–26", "2024–25", "2023–24", "2022–23"]
 TOPICS = list(dict.fromkeys([q["topic"] for q in QUESTIONS] + [l["topic"] for l in LABS]))

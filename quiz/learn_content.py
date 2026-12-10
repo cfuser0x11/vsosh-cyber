@@ -70,6 +70,18 @@ _LAB_SOLUTION = {
 <li>Пароль FTP: фильтр <code>ftp</code>, ПКМ → <b>Follow TCP Stream</b> (видно <code>USER</code>/<code>PASS</code>).</li>
 <li>HTTP-флаг: <code>http</code> → <b>Export Objects → HTTP</b>.</li>
 </ol>""",
+    "lab18": """<ol>
+<li>Откройте <code>/lab/lfi/</code> и найдите параметр <code>file</code>.</li>
+<li>Прочитайте обычный файл: <code>/?file=note.txt</code>.</li>
+<li>Выйдите из каталога: <code>/?file=../../flag.txt</code> (или больше <code>../</code>).</li>
+<li>Флаг в содержимом ответа. Защита: нормализация пути и проверка, что он внутри базового каталога.</li>
+</ol>""",
+    "lab19": """<ol>
+<li>Откройте <code>/lab/cmdi/</code>, параметр <code>host</code> уходит в shell.</li>
+<li>Внедрите команду: <code>/?host=127.0.0.1;cat /flag.txt</code>.</li>
+<li>Также работают <code>|</code>, <code>&&</code>, <code>$(cat /flag.txt)</code>.</li>
+<li>Защита: не передавать ввод в shell, использовать списки аргументов и валидацию.</li>
+</ol>""",
 }
 
 

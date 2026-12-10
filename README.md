@@ -14,7 +14,7 @@
 ## Возможности
 
 - **Главная `/`** — фильтры по году/теме/типу, карточки стендов, запуск тестов.
-- **Тесты `/quiz`** — 156 вопросов (radio / checkbox / text / match), проверка на
+- **Тесты `/quiz`** — 187 вопросов (radio / checkbox / text / match), проверка на
   сервере, сохранение прогресса в `localStorage`, отчёт об ошибках.
 - **Обучение `/learn`** — 11 разделов: конспекты, реальные примеры вывода команд,
   фрагменты `man`/`--help`, формула-рендер (MathJax) и разбор всех заданий.
@@ -38,6 +38,8 @@ gateway (nginx) ──► /                   olymp-quiz (Flask): главная
    │                /lab/crypto-lab/     task15-crypto       — RSA/XOR/многослойное декодирование
    │                /lab/forensics-lab/  task16-forensics    — JSON-логи + hex-дамп
    │                /lab/pcap-lab/       task17-pcap         — Wireshark, traffic.pcap
+   │                /lab/lfi/            task18-lfi          — Path Traversal
+   │                /lab/cmdi/           task19-cmdi         — Command Injection
    │
    └── SSH: :2222 task1-admin (SUID), :2223 task11-findperm (маски прав), пароль student
 ```
@@ -200,6 +202,8 @@ submit /путь/к/найденному
 | `/lab/crypto-lab/` | Крипто | RSA малый `e`, однобайтовый XOR, многослойное декодирование |
 | `/lab/forensics-lab/` | Форензика | разбор JSON-лога и hex-дампа |
 | `/lab/pcap-lab/` | Сети | `traffic.pcap`: MAC шлюза, DNS, TCP handshake, FTP-пароль, HTTP-флаг |
+| `/lab/lfi/` | Веб | Path Traversal: параметр `file`, чтение `/flag.txt` через `../` |
+| `/lab/cmdi/` | Веб | Command Injection: внедрение в shell через `;`, `|`, `&&` |
 
 ## Маршруты приложения
 

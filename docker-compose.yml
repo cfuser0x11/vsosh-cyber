@@ -16,6 +16,8 @@ services:
       - task15-crypto
       - task16-forensics
       - task17-pcap
+      - task18-lfi
+      - task19-cmdi
     restart: unless-stopped
 
   olymp-quiz:
@@ -70,4 +72,12 @@ services:
 
   task17-pcap:
     build: ./task17_pcap
+    restart: unless-stopped
+
+  task18-lfi:
+    build: ./task18_lfi
+    restart: unless-stopped
+
+  task19-cmdi:
+    build: ./task19_cmdi
     restart: unless-stopped
